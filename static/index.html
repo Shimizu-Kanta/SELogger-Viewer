@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>promet viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="file">
+    <h1 id="fname">読み込み中</h1>
+    <p id="fstats" class="stats"></p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">概要とチェック</button>
+    <button role="tab" data-tab="browse">ブラウズ</button>
+    <button role="tab" data-tab="timeline">タイムライン</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-overview" class="tab"></section>
+
+  <section id="tab-browse" class="tab" hidden>
+    <aside class="tree-pane">
+      <input id="tree-q" type="search" placeholder="クラス名・メソッド名で絞り込み" aria-label="クラス名・メソッド名で絞り込み">
+      <p id="tree-count" class="hint"></p>
+      <div id="tree" class="tree"></div>
+    </aside>
+    <div id="detail" class="detail">
+      <p class="empty">左のツリーでクラス、メソッドの順に開き、イベント種類を選ぶと記録が表示されます。</p>
+    </div>
+  </section>
+
+  <section id="tab-timeline" class="tab" hidden>
+    <form id="tl-form" class="tl-controls" onsubmit="return false">
+      <label>seqnum へ移動 <input id="tl-seq" type="number" min="0" inputmode="numeric"></label>
+      <label>クラス・メソッド <input id="tl-cls" type="search" placeholder="部分一致"></label>
+      <label id="tl-thread-wrap" hidden>スレッド <select id="tl-thread"></select></label>
+      <fieldset id="tl-cats" class="cats"><legend>表示するイベント</legend></fieldset>
+      <button id="tl-go" type="submit">表示</button>
+    </form>
+    <div id="timeline" class="timeline"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
