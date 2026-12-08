@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+
+# Defects4J で取り出したサンプルのソース（README の「サンプル」を参照）
+examples/Chart/
+examples/Lang/

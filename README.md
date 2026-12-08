@@ -15,6 +15,17 @@ python3 viewer.py <trace.json> --src Lang/src/main/java --src Lang/src/test/java
 
 容量制御モードの出力（`promet-byte`）はヘッダの `capacity` を容量 B として自動で使う。`--budget` を付けるとそちらが優先される。
 
+## サンプル
+
+`examples/` には、Defects4J の Chart 1 と Lang 1（どちらもバグのある版 `1b`）で取ったトレースを置いている。対応するソースコードは大きいのでリポジトリに含めていない。ソースも画面に出したいときは、Defects4J で取り出してから `--src` に渡す。
+
+```
+defects4j checkout -p Chart -v 1b -w examples/Chart
+defects4j checkout -p Lang -v 1b -w examples/Lang
+python3 viewer.py examples/Chart_001_*.trace.json --src examples/Chart
+python3 viewer.py examples/Lang_001_*.trace.json --src examples/Lang
+```
+
 ## 対応している形式
 
 | 形式 | ヘッダ | 中身 |
